@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZER MINE — Персонажи</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c1510;
+    color: #e9eee9;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 25px 8%;
+    background: #111d15;
+    border-bottom: 1px solid #35452f;
+    text-align: center;
+}
+
+.logo {
+    color: #f4bd4e;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #aab8a9;
+    margin-top: 5px;
+}
+
+.menu-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1002;
+    width: 48px;
+    height: 48px;
+    background: #17231b;
+    color: #f4bd4e;
+    border: 1px solid #52634a;
+    border-radius: 12px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100%;
+    background: #111d15;
+    border-right: 1px solid #35452f;
+    padding: 90px 20px 20px;
+    z-index: 1001;
+    transition: left 0.3s ease;
+}
+
+.side-menu.active {
+    left: 0;
+}
+
+.side-menu a {
+    display: block;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    color: #e9eee9;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.side-menu a:hover {
+    background: #263a29;
+    color: #f4bd4e;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.intro h1 {
+    color: #f4bd4e;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #aab8a9;
+    max-width: 650px;
+    margin: auto;
+}
+
+.characters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.character-card {
+    display: flex;
+    flex-direction: column;
+    background: #17231b;
+    border: 1px solid #35452f;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    border-color: #dca536;
+}
+
+.character-card img {
+    width: 100%;
+    height: 330px;
+    object-fit: contain;
+    object-position: center;
+    background: #202e23;
+    padding: 12px;
+}
+
+.character-info {
+    padding: 23px;
+}
+
+.character-info h2 {
+    color: #f4bd4e;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.character-info p {
+    color: #c1ccc0;
+}
+
+.character-role {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 12px;
+    border: 1px solid #78602f;
+    border-radius: 20px;
+    color: #f4bd4e;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    text-align: center;
+    color: #7e8d7e;
+    border-top: 1px solid #35452f;
+}
+
+@media (max-width: 700px) {
+    .characters {
+        grid-template-columns: 1fr;
+    }
+
+    .intro h1 {
+        font-size: 29px;
+    }
+
+    .character-card img {
+        height: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-button" onclick="toggleMenu()">☰</button>
+
+<nav class="side-menu" id="sideMenu">
+    <a href="index.html">Главная</a>
+    <a href="news.html">Новости</a>
+    <a href="lore.html">История мира</a>
+    <a href="characters.html">Персонажи</a>
+    <a href="locations.html">Локации</a>
+</nav>
+
+<header>
+    <div class="logo">AZER MINE</div>
+    <p>Лица, которые делают этот мир особенным</p>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h1>ПЕРСОНАЖИ</h1>
+        <p>
+            В мире AZER MINE живёт немало необычных личностей.
+            У каждого из них своя работа, характер и маленькие секреты.
+            Познакомьтесь с теми, кого вы встретите на руднике!
+        </p>
+    </section>
+
+    <section class="characters">
+
+        <article class="character-card">
+            <img src="картинки/yefim.png" alt="Ефим">
+            <div class="character-info">
+                <h2>Ефим — верный работник</h2>
+                <p>
+                    Трудолюбивый и преданный своему делу работник.
+                    Ефим всегда готов выполнять поручения и не боится
+                    тяжёлой работы. Но за его обычной внешностью
+                    скрывается нечто большее...
+                </p>
+                <span class="character-role">Работник</span>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="картинки/kyrgyz-trader.png" alt="Киргизский торговец">
+            <div class="character-info">
+                <h2>Киргиз — угрюмый торговец</h2>
+                <p>
+                    Высокий, хмурый и почти всегда недовольный.
+                    Кажется, его ничем не удивить и уж точно ничем
+                    не развеселить. Зато он знает толк в необычных
+                    курах и не любит лишних разговоров.
+                </p>
+                <span class="character-role">Продавец куриц</span>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="картинки/tajik-trader.png" alt="Таджикский торговец">
+            <div class="character-info">
+                <h2>Таджик — загадочный торговец</h2>
+                <p>
+                    Невысокий и не особо крепкий мужчина, который
+                    предпочитает проводить время на своём любимом
+                    стульчике. Не любит лишний раз вставать, зато
+                    умеет торговать и иногда говорит весьма странные вещи.
+                </p>
+                <span class="character-role">Торговец улучшениями</span>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="картинки/uzbek-trader.png" alt="Узбекский торговец">
+            <div class="character-info">
+                <h2>Узбек — щедрый продавец питомцев</h2>
+                <p>
+                    Добрый и щедрый торговец, который обожает чай
+                    и азербайджанскую картошку. Он занимается продажей
+                    яиц питомцев и всегда рад поделиться своим товаром
+                    с посетителями.
+                </p>
+                <span class="character-role">Продавец питомцев</span>
+            </div>
+        </article>
+
+        <article class="character-card">
+            <img src="картинки/georgian-trader.png" alt="Грузинский торговец">
+            <div class="character-info">
+                <h2>Грузин — добрая душа</h2>
+                <p>
+                    Добродушный и отзывчивый торговец. Всегда готов
+                    помочь игроку и перевезти его добычу.
+                    С ним приятно иметь дело, а его повозка —
+                    важная часть жизни рудника.
+                </p>
+                <span class="character-role">Торговец урана</span>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    AZER MINE © 2026 — Все права защищены
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sideMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

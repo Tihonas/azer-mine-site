@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZER MINE — Лор</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0c1510;
+    color: #f5f5ee;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #17231b;
+    border-bottom: 2px solid #dca536;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #f4bd4e;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+header a:hover {
+    color: #f4bd4e;
+}
+
+.hero {
+    min-height: 430px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(8,17,11,.97), rgba(8,17,11,.65)),
+        url("картинки/map.png") center/cover;
+    border-bottom: 1px solid #344b37;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    color: #f4bd4e;
+    font-size: clamp(42px, 6vw, 72px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #d0d8d0;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+h2 {
+    color: #f4bd4e;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.intro {
+    max-width: 850px;
+    color: #c9d1ca;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.lore-card {
+    background: #17251c;
+    border: 1px solid #344b37;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: .25s;
+}
+
+.lore-card:hover {
+    border-color: #dca536;
+    transform: translateY(-3px);
+}
+
+.lore-card h3 {
+    color: #f4bd4e;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.lore-card p {
+    color: #c9d1ca;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.quote {
+    margin-top: 20px;
+    padding: 18px 22px;
+    background: #101b14;
+    border-left: 4px solid #dca536;
+    border-radius: 8px;
+    color: #f4bd4e;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.quote small {
+    display: block;
+    color: #aab6aa;
+    margin-top: 8px;
+}
+
+.mystery {
+    background: #101b14;
+}
+
+.mystery-card {
+    background: #17231b;
+    border: 1px solid #725a2d;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.mystery-card h3 {
+    color: #f4bd4e;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.mystery-card p {
+    color: #c9d1ca;
+    line-height: 1.8;
+}
+
+footer {
+    background: #17231b;
+    text-align: center;
+    padding: 35px 15px;
+    color: #9da99e;
+    border-top: 1px solid #344b37;
+}
+
+footer strong {
+    color: #f4bd4e;
+}
+
+/* Кнопка меню */
+
+.menu-button {
+    position: fixed;
+    left: 20px;
+    top: 100px;
+    z-index: 1001;
+    width: 52px;
+    height: 58px;
+    background: #17231b;
+    color: #f4bd4e;
+    border: 2px solid #dca536;
+    border-radius: 12px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.menu-button:hover {
+    background: #293b2d;
+    transform: scale(1.07);
+}
+
+/* Затемнение */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Боковое меню */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 290px;
+    max-width: 85vw;
+    height: 100vh;
+    background: #111d15;
+    border-right: 2px solid #dca536;
+    z-index: 1002;
+    padding: 35px 25px;
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.menu-title {
+    color: #f4bd4e;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.menu-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-links a {
+    display: block;
+    padding: 15px;
+    border-radius: 9px;
+    background: #17251c;
+    border: 1px solid #344b37;
+    color: #eee;
+    text-decoration: none;
+    font-size: 17px;
+    transition: .2s;
+}
+
+.menu-links a:hover {
+    color: #f4bd4e;
+    border-color: #dca536;
+    background: #293b2d;
+}
+
+.menu-footer {
+    margin-top: auto;
+    color: #849186;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    header {
+        padding-left: 75px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .menu-button {
+        left: 10px;
+        width: 44px;
+        height: 50px;
+    }
+
+    section {
+        padding: 55px 7%;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Кнопка меню -->
+<button class="menu-button" id="menuButton" aria-label="Открыть меню">
+    ⋮
+</button>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="side-menu" id="sideMenu">
+    <button class="menu-close" id="menuClose">✕</button>
+
+    <div class="menu-title">🇦🇿 AZER MINE</div>
+
+    <nav class="menu-links">
+        <a href="index.html">🏠 Главная</a>
+        <a href="news.html">📰 Новости</a>
+        <a href="lore.html">📖 Лор</a>
+        <a href="characters.html">👤 Персонажи</a>
+        <a href="locations.html">🗺 Локации</a>
+    </nav>
+
+    <div class="menu-footer">AZER MINE © 2026</div>
+</aside>
+
+<header>
+    <div class="logo">🇦🇿 AZER MINE</div>
+    <a href="index.html">← Вернуться на главную</a>
+</header>
+
+<main>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>ТАЙНЫ AZER MINE</h1>
+            <p>
+                За обычной добычей урана, торговцами и картофельными
+                полями скрывается нечто гораздо более странное.
+                Добро пожаловать в историю мира AZER MINE.
+            </p>
+        </div>
+    </div>
+
+    <section>
+        <h2>📖 Начало всего</h2>
+
+        <div class="lore-card">
+            <h3>Мир из чайной кружки</h3>
+            <p>
+                Весь мир AZER MINE появился из прозрачной,
+                невысокой кружки чая.
+                Именно с этого начинается история всего,
+                что происходит в руднике.
+            </p>
+        </div>
+
+        <div class="lore-card">
+            <h3>Странная реальность</h3>
+            <p>
+                На первый взгляд рудник кажется обычным местом:
+                здесь добывают уран, работают торговцы,
+                выращивают картошку и развивают хозяйство.
+                Но некоторые жители знают гораздо больше,
+                чем кажется.
+            </p>
+        </div>
+    </section>
+
+    <section class="mystery">
+        <h2>☕ Загадки торговцев</h2>
+        <p class="intro">
+            Некоторые торговцы говорят странные вещи.
+            Возможно, их слова скрывают подсказки
+            о настоящем устройстве этого мира.
+        </p>
+
+        <div class="lore-card">
+            <h3>Таджикский торговец</h3>
+            <p>
+                Таджик не просто продаёт улучшения.
+                Иногда он произносит фразы, которые заставляют
+                задуматься о существовании самого рудника.
+            </p>
+
+            <div class="quote">
+                "Did you know that an Azerbaijani uranium mine doesn't exist?"
+                <small>
+                    «Ты знал, что азербайджанского уранового рудника не существует?»
+                </small>
+            </div>
+
+            <div class="quote">
+                "None of this is real."
+                <small>«Ничего из этого не реально».</small>
+            </div>
+        </div>
+
+        <div class="lore-card">
+            <h3>Узбекский торговец</h3>
+            <p>
+                Узбек любит чай. Более того, он уверен,
+                что здесь чай любят абсолютно все.
+                Он также не прочь попробовать азербайджанскую картошку.
+            </p>
+
+            <div class="quote">
+                "All of this came from tea, but I wouldn't say no to some Azerbaijani potatoes."
+                <small>
+                    «Всё это появилось из чая, но я бы не отказался от азербайджанской картошки».
+                </small>
+            </div>
+
+            <div class="quote">
+                "I love tea! And everyone here loves tea!"
+                <small>«Я люблю чай! И здесь все любят чай!»</small>
+            </div>
+        </div>
+
+       
+<div class="lore-card">
+    <h3>Кыргызский торговец</h3>
+    <p>
+        Кыргыз — необычный торговец и настоящий создатель
+        удивительных куриц. Именно благодаря его творениям
+        игроки могут собирать уран и переливать его в бочки.
+        Но, похоже, он знает гораздо больше, чем рассказывает.
+    </p>
+
+    <div class="quote">
+        "You think Yefim is just an ordinary worker? Ha! You have no idea who he really is..."
+        <small>
+            «Вы думаете, Ефим — обычный работник? Ха!
+            Вы даже не представляете, кто он на самом деле...»
+        </small>
+    </div>
+
+    <div class="quote">
+        "A diamond chicken mines uranium in one hit. No refunds."
+        <small>
+            «Алмазная курица добывает уран с одного удара.
+            Возвратов нет».
+        </small>
+    </div>
+</div>
+
+
+    <section>
+        <h2>❓ Нераскрытые тайны</h2>
+        <p class="intro">
+            Не все загадки AZER MINE имеют ответы.
+            Некоторые из них пока остаются без объяснений.
+        </p>
+
+        <div class="mystery-card">
+            <h3>Кто такой Ефим?</h3>
+            <p>
+                Ефим выглядит как обычный наёмный работник.
+                Но действительно ли он тот, за кого себя выдаёт?
+                Даже торговцы намекают, что его личность
+                гораздо загадочнее, чем кажется.
+            </p>
+        </div>
+
+        <div class="mystery-card">
+            <h3>Существует ли рудник?</h3>
+            <p>
+                Почему Таджик утверждает, что азербайджанского
+                уранового рудника не существует?
+                И почему он говорит, что ничего из происходящего
+                не является реальным?
+            </p>
+        </div>
+
+        <div class="mystery-card">
+            <h3>Откуда появился этот мир?</h3>
+            <p>
+                Если всё началось с обычной кружки чая,
+                то что именно произошло дальше?
+                И почему чай имеет такое значение
+                для жителей этого мира?
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <strong>🇦🇿 AZER MINE</strong>
+    <p>У каждой тайны есть своя история...</p>
+</footer>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const menuClose = document.getElementById("menuClose");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+function openMenu() {
+    sideMenu.classList.add("active");
+    menuOverlay.classList.add("active");
+}
+
+function closeMenu() {
+    sideMenu.classList.remove("active");
+    menuOverlay.classList.remove("active");
+}
+
+menuButton.addEventListener("click", openMenu);
+menuClose.addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+</script>
+
+</body>
+</html>

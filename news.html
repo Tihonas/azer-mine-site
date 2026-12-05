@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новости — AZER MINE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0c1510;
+    color: #f1f1e8;
+    min-height: 100vh;
+}
+
+/* Шапка */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #111d15;
+    border-bottom: 1px solid #dca536;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #f4bd4e;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #eee;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #f4bd4e;
+}
+
+/* Заголовок */
+.hero {
+    text-align: center;
+    padding: 85px 20px 55px;
+    background:
+        linear-gradient(rgba(12,21,16,.82), rgba(12,21,16,.96)),
+        url("картинки/map.png") center/cover;
+    border-bottom: 1px solid #344537;
+}
+
+.hero h1 {
+    color: #f4bd4e;
+    font-size: clamp(32px, 6vw, 55px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #c4cbbf;
+    font-size: 17px;
+}
+
+/* Новости */
+main {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    color: #f4bd4e;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.news-card {
+    background: #17231b;
+    border: 1px solid #344537;
+    border-radius: 14px;
+    padding: 28px;
+    transition: 0.25s;
+}
+
+.news-card:hover {
+    border-color: #dca536;
+    transform: translateY(-3px);
+}
+
+.news-date {
+    color: #dca536;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.news-card h2 {
+    color: #f4bd4e;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.news-card p {
+    color: #d0d5cd;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.news-tag {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #293b2d;
+    color: #f4bd4e;
+    font-size: 13px;
+}
+
+/* Если новостей пока нет */
+.empty {
+    text-align: center;
+    background: #17231b;
+    border: 1px dashed #596b53;
+    border-radius: 14px;
+    padding: 55px 20px;
+}
+
+.empty h2 {
+    color: #f4bd4e;
+    margin-bottom: 12px;
+}
+
+.empty p {
+    color: #c4cbbf;
+    line-height: 1.6;
+}
+
+/* Кнопка назад */
+.back {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 13px 25px;
+    background: #dca536;
+    color: #111;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back:hover {
+    background: #f4bd4e;
+    transform: scale(1.04);
+}
+
+/* Подвал */
+footer {
+    margin-top: 80px;
+    padding: 30px 20px;
+    text-align: center;
+    background: #111d15;
+    border-top: 1px solid #344537;
+    color: #89968b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .news-card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🇦🇿 AZER MINE</a>
+
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="lore.html">Лор</a>
+        <a href="characters.html">Персонажи</a>
+        <a href="locations.html">Локации</a>
+        <a href="news.html">Новости</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>НОВОСТИ AZER MINE</h1>
+    <p>Последние события, обновления и секреты нашего проекта</p>
+</section>
+
+<main>
+    <h2 class="section-title">Последние новости</h2>
+
+    <div class="news-list">
+
+        <div class="empty">
+            <h2>Пока новостей нет...</h2>
+            <p>
+                Но это ненадолго! Здесь будут появляться
+                новости о разработке, обновлениях и событиях AZER MINE.
+            </p>
+        </div>
+
+        <!--
+        Шаблон новости. Скопируй этот блок,
+        чтобы добавить новую публикацию:
+
+        <article class="news-card">
+            <div class="news-date">05.12.2026</div>
+            <h2>Заголовок новости</h2>
+            <p>
+                Здесь находится текст новости.
+                Можно рассказать об обновлении,
+                новой механике или событии.
+            </p>
+            <span class="news-tag">Обновление</span>
+        </article>
+        -->
+
+    </div>
+
+    <a href="index.html" class="back">← Вернуться на главную</a>
+</main>
+
+<footer>
+    © AZER MINE — Azerbaijani Uranium Mine Simulator
+</footer>
+
+</body>
+</html>

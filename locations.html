@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZER MINE — Локации</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c1510;
+    color: #e9eee9;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 25px 8%;
+    background: #111d15;
+    border-bottom: 1px solid #35452f;
+    text-align: center;
+}
+
+.logo {
+    color: #f4bd4e;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #aab8a9;
+    margin-top: 5px;
+}
+
+.menu-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1002;
+    width: 48px;
+    height: 48px;
+    background: #17231b;
+    color: #f4bd4e;
+    border: 1px solid #52634a;
+    border-radius: 12px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100%;
+    background: #111d15;
+    border-right: 1px solid #35452f;
+    padding: 90px 20px 20px;
+    z-index: 1001;
+    transition: left 0.3s ease;
+}
+
+.side-menu.active {
+    left: 0;
+}
+
+.side-menu a {
+    display: block;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    color: #e9eee9;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.side-menu a:hover {
+    background: #263a29;
+    color: #f4bd4e;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.intro h1 {
+    color: #f4bd4e;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #aab8a9;
+    max-width: 700px;
+    margin: auto;
+}
+
+.locations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.location-card {
+    background: #17231b;
+    border: 1px solid #35452f;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    border-color: #dca536;
+}
+
+.location-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    background: #202e23;
+}
+
+.location-info {
+    padding: 23px;
+}
+
+.location-info h2 {
+    color: #f4bd4e;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.location-info p {
+    color: #c1ccc0;
+}
+
+.location-type {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 12px;
+    border: 1px solid #78602f;
+    border-radius: 20px;
+    color: #f4bd4e;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 25px;
+    text-align: center;
+    color: #7e8d7e;
+    border-top: 1px solid #35452f;
+}
+
+@media (max-width: 700px) {
+    .locations {
+        grid-template-columns: 1fr;
+    }
+
+    .intro h1 {
+        font-size: 29px;
+    }
+
+    .location-card img {
+        height: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-button" onclick="toggleMenu()">☰</button>
+
+<nav class="side-menu" id="sideMenu">
+    <a href="index.html">Главная</a>
+    <a href="news.html">Новости</a>
+    <a href="lore.html">История мира</a>
+    <a href="characters.html">Персонажи</a>
+    <a href="locations.html">Локации</a>
+</nav>
+
+<header>
+    <div class="logo">AZER MINE</div>
+    <p>Места, в которых происходит всё самое интересное</p>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h1>ЛОКАЦИИ</h1>
+        <p>
+            Мир AZER MINE состоит из нескольких важных мест.
+            У каждого своя роль: от добычи урана до выращивания
+            картофеля и торговли.
+        </p>
+    </section>
+
+    <section class="locations">
+
+        <article class="location-card">
+            <img src="картинки/uranium_mine.png" alt="Урановая шахта">
+            <div class="location-info">
+                <h2>Урановая шахта</h2>
+                <p>
+                    Именно здесь начинается путь каждого шахтёра.
+                    Игроки добывают уран с помощью своих куриц,
+                    стараясь получить как можно более редкие виды руды.
+                </p>
+                <span class="location-type">Добыча ресурсов</span>
+            </div>
+        </article>
+
+        <article class="location-card">
+            <img src="картинки/shops.png" alt="Магазины">
+            <div class="location-info">
+                <h2>Магазины</h2>
+                <p>
+                    Здесь можно найти торговцев с самыми разными
+                    товарами. Покупайте новых куриц, улучшения,
+                    яйца питомцев и развивайте своё хозяйство.
+                </p>
+                <span class="location-type">Торговля и улучшения</span>
+            </div>
+        </article>
+
+        <article class="location-card">
+            <img src="картинки/Trading_post.png" alt="Trading Post">
+            <div class="location-info">
+                <h2>Trading Post</h2>
+                <p>
+                    Торговый пост — место, где игроки отправляют
+                    повозку с собранным ураном. После возвращения
+                    повозки можно получить заработанные деньги.
+                </p>
+                <span class="location-type">Продажа урана</span>
+            </div>
+        </article>
+
+        <article class="location-card">
+            <img src="картинки/potato_field.png" alt="Картофельное поле">
+            <div class="location-info">
+                <h2>Картофельное поле</h2>
+                <p>
+                    Здесь выращивается картофель, который пригодится
+                    для дальнейшего развития. Следите за ростом урожая,
+                    собирайте картошку и улучшайте своё поле.
+                </p>
+                <span class="location-type">Выращивание ресурсов</span>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    AZER MINE © 2026 — Все права защищены
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sideMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
+```

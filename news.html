@@ -334,6 +334,16 @@ footer {
         padding: 22px;
     }
 }
+    /* Картнка новости */
+.news-image {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: block;
+}    
+    
 </style>
 </head>
 
@@ -394,29 +404,37 @@ footer {
 
     <div class="news-list">
 
-        <div class="empty">
+        <!-- <div class="empty">
             <h2>Пока новостей нет...</h2>
             <p>
                 Но это ненадолго! Здесь будут появляться
                 новости о разработке, обновлениях и событиях AZER MINE.
             </p>
-        </div>
+        </div> -->
 
-        <!--
-        Шаблон новости. Скопируй этот блок,
-        чтобы добавить новую публикацию:
+<article class="news-card">
+    <img
+        src="картинки/achievements_update.png"
+        alt="Будущая система достижений AZER MINE"
+        class="news-image"
+    >
 
-        <article class="news-card">
-            <div class="news-date">05.12.2026</div>
-            <h2>Заголовок новости</h2>
-            <p>
-                Здесь находится текст новости.
-                Можно рассказать об обновлении,
-                новой механике или событии.
-            </p>
-            <span class="news-tag">Обновление</span>
-        </article>
-        -->
+    <div class="news-date">06.12.2026</div>
+
+    <h2>Скоро в AZER MINE — система достижений!</h2>
+
+    <p>
+        В AZER MINE готовится новое обновление!
+        Мы планируем добавить систему достижений,
+        которая позволит игрокам получать особые отметки
+        за свои успехи и приключения в игре.
+
+        Какие достижения появятся и что потребуется
+        для их получения — узнаете совсем скоро!
+    </p>
+
+    <span class="news-tag">Скоро в игре</span>
+</article>
 
     </div>
 
